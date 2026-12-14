@@ -55,7 +55,7 @@ for decisions that are expensive to reverse (engine, distribution, how camera da
 
 ## Status
 
-**v0.1.0 - drafted from one project.** Everything here comes from building one app (a whole-house scanner)
+**v0.1.x - drafted from one project.** Everything here comes from building one app (a whole-house scanner)
 on one headset generation, with the lessons dated 2026-12-12 and 2026-12-13. **Built and checked on the build host; no part has yet run on a headset.** Treat it as a set of lessons, not a survey.
 
 - **Verified on a build:** the pin set (2026-12-12), the build and manifest tooling, the artifact checks,
@@ -139,7 +139,7 @@ generalised or removed. The failure modes are real; the identifying details are 
 Tag it; CI does the rest.
 
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 The `release` workflow validates the repo, builds the package, refuses to publish if the tag disagrees with

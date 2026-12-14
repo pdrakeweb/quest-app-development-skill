@@ -42,6 +42,17 @@ if command -v shellcheck >/dev/null 2>&1; then
 else
   printf '      shellcheck not installed - skipping lint\n'
 fi
+# A .sh committed from Windows lands as mode 100644, and the release workflow's
+# ./build.sh then fails with "Permission denied" (it did, for v0.1.0).
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  nx=$(git ls-files -s -- '*.sh' | awk '$1 != "100755" {print $4}')
+  if [ -n "$nx" ]; then
+    for f in $nx; do printf 'FAILED not executable in git (git update-index --chmod=+x %s)\n' "$f"; done
+    bad "executable bit"
+  else
+    ok "every tracked .sh is executable in git"
+  fi
+fi
 
 # ---- PowerShell scripts ------------------------------------------------------
 # Windows PowerShell 5.1 reads a BOM-less .ps1 as the ANSI codepage, not UTF-8.

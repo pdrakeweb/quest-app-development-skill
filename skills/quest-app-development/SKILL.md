@@ -1,6 +1,6 @@
 ---
 name: quest-app-development
-version: 0.1.0
+version: 0.1.1
 description: Meta Quest (Horizon OS) specifics for building a headset app with Unity 6, the Meta XR SDKs and OpenXR, end to end, on top of the app-development process skill. Covers verified pins, the Windows build host (Unity Hub, batch-mode builds, licensing, adb), project setup by editor code, manifest and APK checks, Meta SDK traps (MRUK, Depth API, Passthrough Camera Access, anchors), performance traps, headset UX, and testing without an emulator via a wearer, logcat markers and adb broadcasts. Requires the app-development skill, which it loads first. Use when starting, resuming, auditing or testing a Quest app; setting up Unity for Quest on Windows; building or installing an APK on a headset; writing headset test protocols; or running parallel workers on a Unity project. Do NOT use for phone or tablet Android apps (use android-app-development), Apple Vision Pro, PC VR, WebXR, Quest apps on Unreal, Godot, Spatial SDK or native OpenXR, or for a one-off Meta SDK API question (use Meta's hz-unity-* skills or docs).
 license: Apache-2.0
 compatibility: Windows build host with PowerShell 7, Unity Hub and the pinned Unity Editor with Android Build Support (OpenJDK, SDK and NDK), adb and aapt2 from the Android SDK, a Meta Quest 3 or 3S in developer mode. The scripts are PowerShell 7 and have only run on Windows.
@@ -23,7 +23,7 @@ question and defer to it on API detail (`references/ecosystem.md`). This skill w
 verification and the traps listed below, which those skills do not cover or get wrong for a data-holding
 app.
 
-**How far this is proven.** Version 0.1.0 is distilled from one project (the reference app, a whole-house
+**How far this is proven.** Version 0.1.x is distilled from one project (the reference app, a whole-house
 scanner for Quest 3) at the point where its probe app compiled, set up and built a release APK in batch
 mode, its tools passed their self-tests, and an adversarial crash and stutter audit had been fixed, **but
 before any run on a headset**. Every fact is labelled: *build-verified*, *doc-cited* with a date, or

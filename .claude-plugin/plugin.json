@@ -1,6 +1,6 @@
 {
   "name": "quest-app-development",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Meta Quest / Horizon OS half of the app-development pair: Unity 6 + Meta XR + OpenXR on a Windows build host, for testing on a real headset with an agent driving adb (draft: not yet run on a headset). Adds the pins, build and deploy tooling, traps, headset UX and privacy rules; the process lives in app-development.",
   "author": {
     "name": "pdrakeweb"
