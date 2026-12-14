@@ -8,8 +8,8 @@
 > It is built the same way as [`android-app-development`](https://github.com/pdrakeweb/android-app-development-skill).
 
 A guided workflow for building a standalone app for a Meta Quest headset with Claude Code: Unity 6 + Meta XR
-SDKs + OpenXR, built on a Windows host, tested on a real headset worn by a person while an agent drives
-`adb`. It adds what the general process cannot know: the dated version pins, the build and deploy tooling,
+SDKs + OpenXR, built on a Windows host, for testing on a real headset worn by a person while an agent drives
+`adb` (none of it has run on a headset yet: see "Status" below). It adds what the general process cannot know: the dated version pins, the build and deploy tooling,
 the traps that cost a day each, how to test with no emulator, headset UX and safety rules, and how to keep
 camera and room data private.
 
