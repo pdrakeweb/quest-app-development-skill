@@ -1,0 +1,29 @@
+{
+  "name": "quest-app-development",
+  "version": "0.1.0",
+  "description": "Meta Quest / Horizon OS half of the app-development pair: Unity 6 + Meta XR + OpenXR on a Windows build host, tested on a real headset with an agent driving adb. Adds the pins, build and deploy tooling, traps, headset UX and privacy rules; the process lives in app-development.",
+  "author": {
+    "name": "pdrakeweb"
+  },
+  "homepage": "https://github.com/pdrakeweb/quest-app-development-skill",
+  "repository": "https://github.com/pdrakeweb/quest-app-development-skill",
+  "license": "Apache-2.0",
+  "keywords": [
+    "quest",
+    "meta-quest",
+    "horizon-os",
+    "unity",
+    "openxr",
+    "meta-xr-sdk",
+    "mixed-reality",
+    "adb",
+    "app-development"
+  ],
+  "dependencies": [
+    {
+      "name": "app-development",
+      "marketplace": "pdrakeweb-app",
+      "version": ">=0.11.0"
+    }
+  ]
+}

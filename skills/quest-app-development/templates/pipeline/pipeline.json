@@ -1,0 +1,34 @@
+{
+  "schema": "quest-app/pipeline@1",
+  "_comment": "TEMPLATE: copy this folder to <repo>/tools/pipeline/. JSON has no comments: edit every key. The trunk is NOT main: create it first with `git branch integration main` (the coordinator owns it; main moves only with the owner's OK). Delete this key if you like.",
+  "app": "app",
+  "trunk": "integration",
+  "queue_ref_prefix": "refs/app/ready/",
+  "state_dir": ".pipeline",
+  "unity_dir": "unity",
+  "scene_to_revert": "unity/Assets/Scenes/Main.unity",
+  "quest_scripts_dir": "tools/quest",
+  "run_log_dir": "%LOCALAPPDATA%/app/pipeline/runs",
+  "commands": {
+    "guard": null,
+    "host": null,
+    "shadow": "dotnet test unity/Shadow --artifacts-path {art}"
+  },
+  "coordinator_owned": [
+    "CLAUDE.md",
+    "docs/PROGRESS.md",
+    "docs/DECISIONS.md",
+    "docs/VERSIONS.md",
+    "quest-app.json",
+    "tools/pipeline/pipeline.json"
+  ],
+  "shared_minimal": [
+    "unity/Packages/manifest.json",
+    "unity/Packages/packages-lock.json",
+    "unity/ProjectSettings/",
+    "unity/Assets/Plugins/Android/AndroidManifest.xml",
+    ".gitignore",
+    ".gitattributes",
+    ".github/"
+  ]
+}

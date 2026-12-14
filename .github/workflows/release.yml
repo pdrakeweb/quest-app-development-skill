@@ -1,0 +1,86 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (e.g. v0.2.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The general skill this one points into. Pinned to the release this skill
+      # was written against, so its pointers are checked against real files.
+      - name: Fetch the app-development skill
+        uses: actions/checkout@v4
+        with:
+          repository: pdrakeweb/app-development-skill
+          ref: v0.11.0
+          path: _app-development
+
+      - name: Install shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+
+      # Never publish something that would not pass review.
+      - name: Validate
+        env:
+          APP_DEVELOPMENT_SKILL_DIR: ${{ github.workspace }}/_app-development/skills/app-development
+        run: bash tools/validate-repo.sh
+
+      - name: Build
+        id: build
+        run: |
+          set -euo pipefail
+          ./build.sh
+          v=$(sed -n 's/^version:[[:space:]]*"\{0,1\}\([0-9.]*\)"\{0,1\}.*$/\1/p' \
+                skills/quest-app-development/SKILL.md | head -1)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      # A tag that disagrees with the frontmatter version would publish an
+      # artifact whose name and contents contradict its own release.
+      - name: Check the tag matches the skill version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF#refs/tags/v}"
+          if [ "$tag" != "${{ steps.build.outputs.version }}" ]; then
+            echo "Tag v$tag does not match SKILL.md version ${{ steps.build.outputs.version }}" >&2
+            exit 1
+          fi
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes=$(cat <<'NOTES'
+          Needs the `app-development` skill (the general process this one builds on).
+          A plugin install pulls it in; for claude.ai upload both zips.
+
+          Install as a Claude Code plugin:
+
+          ```
+          /plugin marketplace add pdrakeweb/app-development-skill
+          /plugin marketplace add pdrakeweb/quest-app-development-skill
+          /plugin install quest-app-development@pdrakeweb-quest
+          ```
+
+          Or download `quest-app-development.zip` below and upload it via
+          **Settings → Capabilities → Skills → Upload a skill**.
+          NOTES
+          )
+          gh release create "$TAG" quest-app-development.zip \
+            --title "quest-app-development v$VERSION" \
+            --notes "$notes" || \
+          gh release upload "$TAG" quest-app-development.zip --clobber

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic NUnit 3 result file in the shape Unity writes for -runTests. -->
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="2" failed="1" inconclusive="0" skipped="1" asserts="3" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-01-01 10:00:00Z" end-time="2026-01-01 10:00:01Z" duration="1.0">
+  <test-suite type="TestSuite" name="Tests.dll" fullname="Tests.dll" result="Failed(Child)" total="4" passed="2" failed="1" skipped="1">
+    <test-suite type="TestFixture" name="MathTests" fullname="App.Tests.MathTests" result="Failed(Child)">
+      <test-case id="1001" name="Adds" fullname="App.Tests.MathTests.Adds" result="Passed" duration="0.001" />
+      <test-case id="1002" name="Divides" fullname="App.Tests.MathTests.Divides" result="Failed" duration="0.002">
+        <failure>
+          <message><![CDATA[  Expected: 2
+  But was:  3
+]]></message>
+          <stack-trace><![CDATA[at App.Tests.MathTests.Divides () [0x00001] in /proj/Assets/Tests/MathTests.cs:14]]></stack-trace>
+        </failure>
+      </test-case>
+      <test-case id="1003" name="Subtracts" fullname="App.Tests.MathTests.Subtracts" result="Passed" duration="0.001" />
+      <test-case id="1004" name="Later" fullname="App.Tests.MathTests.Later" result="Skipped" duration="0.0" runstate="Ignored" />
+    </test-suite>
+  </test-suite>
+</test-run>

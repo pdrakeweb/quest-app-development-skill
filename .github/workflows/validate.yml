@@ -1,0 +1,61 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The general skill this one points into. Pinned to the release this skill
+      # was written against, so its pointers are checked against real files.
+      - name: Fetch the app-development skill
+        uses: actions/checkout@v4
+        with:
+          repository: pdrakeweb/app-development-skill
+          ref: v0.11.0
+          path: _app-development
+
+      # The build and validator are shell; shellcheck is the one tool the
+      # local runs usually lack, so CI is where it actually gets enforced.
+      - name: Install shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+
+      # Same script contributors run locally — CI must not drift from it.
+      - name: Validate repository
+        env:
+          APP_DEVELOPMENT_SKILL_DIR: ${{ github.workspace }}/_app-development/skills/app-development
+        run: bash tools/validate-repo.sh
+
+  # The scripts ship to users and are PowerShell 7 for a Windows build host
+  # (they read LOCALAPPDATA and have only ever run on Windows), so their
+  # self-tests run on windows-latest, not on the Linux validate job.
+  selftest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The scripts ship to users and are PowerShell 7. CI has no headset, no
+      # Unity and no adb, so this runs only each script's own -SelfTest, which
+      # must work on a bare machine. A script without one fails here on purpose.
+      - name: Self-test the shipped scripts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = 'skills/quest-app-development/scripts'
+          $scripts = @(Get-ChildItem $dir -Filter *.ps1 -ErrorAction SilentlyContinue)
+          if ($scripts.Count -eq 0) { Write-Host 'no scripts shipped yet'; exit 0 }
+          $bad = 0
+          foreach ($s in $scripts) {
+            & pwsh -NoProfile -File $s.FullName -SelfTest
+            if ($LASTEXITCODE -ne 0) { Write-Host "FAILED -SelfTest: $($s.Name) exit $LASTEXITCODE"; $bad++ }
+          }
+          if ($bad) { exit 1 }

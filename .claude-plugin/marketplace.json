@@ -1,0 +1,27 @@
+{
+  "name": "pdrakeweb-quest",
+  "owner": {
+    "name": "pdrakeweb"
+  },
+  "allowCrossMarketplaceDependenciesOn": [
+    "pdrakeweb-app"
+  ],
+  "metadata": {
+    "description": "A platform skill for building Meta Quest / Horizon OS apps (Unity 6, Meta XR, OpenXR) with Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "quest-app-development",
+      "source": "./",
+      "description": "Quest and Horizon OS specifics for the app-development process: dated pins, Windows build and deploy scripts, Meta SDK traps, testing with a human wearer and no emulator, headset UX and privacy rules.",
+      "dependencies": [
+        {
+          "name": "app-development",
+          "marketplace": "pdrakeweb-app",
+          "version": ">=0.11.0"
+        }
+      ]
+    }
+  ]
+}

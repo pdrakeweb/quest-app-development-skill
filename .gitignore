@@ -1,0 +1,12 @@
+# build artifact
+*.zip
+
+# editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# local per-project config and logs
+quest-app.local.json
+*.log

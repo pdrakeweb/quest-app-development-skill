@@ -1,0 +1,46 @@
+{
+  "package": "com.example.app",
+  "unityProjectDir": "unity",
+  "pinsDoc": "docs/VERSIONS.md",
+  "pinsDocRowRegex": "^\\|\\s*Unity Editor\\s*\\|\\s*(\\d+\\.\\d+\\.\\d+f\\d+)",
+  "logTag": "APP",
+  "readyMarker": "APP|ready",
+  "startupErrorMarker": "APP|startup|error=",
+  "busyStartMarker": "APP|probe_start",
+  "busyDoneMarker": "APP|probe_done",
+  "setupMethod": "Quest.Build.ProjectSetup.Apply",
+  "buildMethod": "Quest.Build.BuildScript.BuildApk",
+  "buildDevMethod": "Quest.Build.BuildScript.BuildDevApk",
+  "logDir": "%LOCALAPPDATA%/quest-app/com.example.app/logs",
+  "requiredPermissions": [
+    "com.oculus.permission.USE_SCENE",
+    "horizonos.permission.HEADSET_CAMERA",
+    "com.oculus.permission.USE_ANCHOR_API"
+  ],
+  "forbiddenPermissions": [
+    "android.permission.CAMERA",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.INTERNET",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+  ],
+  "forbiddenPermissionPatterns": ["COLOCATION", "SHARED_SPATIAL"],
+  "permissionsWithoutFlags": [],
+  "requireAllowBackupFalse": true,
+  "forbiddenDexMarkers": [
+    "com/google/firebase", "com/unity3d/services/analytics", "com/unity/services/analytics",
+    "crashlytics", "com/google/android/gms/analytics", "io/sentry", "com/facebook/appevents",
+    "com/appsflyer", "com/adjust/sdk", "com/mixpanel", "com/amplitude",
+    "com/meta/agenticxr"
+  ],
+  "devPackageSuffix": ".dev",
+  "expectedDeviceModels": ["Quest 3"],
+  "unityAndroidModules": ["OpenJDK", "SDK", "NDK"],
+  "metaRegistry": "https://npm.developer.oculus.com",
+  "metaCorePackage": "com.meta.xr.sdk.core",
+  "metaCoreVersion": "210.0.0",
+  "requiredTools": ["dotnet"],
+  "optionalTools": ["uv"],
+  "dataDir": "/sdcard/Android/data/com.example.app/files",
+  "pullLedger": "%LOCALAPPDATA%/quest-app/com.example.app/pull-ledger.jsonl"
+}
